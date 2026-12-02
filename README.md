@@ -6,11 +6,11 @@
 
 # [Microsoft Frontier Tour 2027](https://aitour.microsoft.com)
 
-## 🔥 ILL392: Build agentic AI Postgres apps on Azure HorizonDB
+## 🔥 ILL392: Build smarter AI agents with your operational data
 
 ### Session description
 
-How can you ship agentic apps fast if your data layer keeps fragmenting? Learn how to build an agentic app with Azure HorizonDB (Postgres) as your relational store, full-text search engine, vector database, graph database, and long-term memory store for the agent.
+Create smarter agents using data powering your business. Through live demos and guided exercises, learn to retrieve trusted context for more relevant responses. Explore Azure HorizonDB and ways your team’s PostgreSQL skills can drive AI innovation.
 
 ### 🚀 Getting started
 

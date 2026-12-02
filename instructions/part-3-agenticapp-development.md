@@ -16,6 +16,10 @@ In this exercise, you will build the agent one tool at a time, test each additio
 You will confirm that the selected interpreter can load the required libraries, then configure the application-side chat client and database connection. This avoids discovering a package or credential problem during an agent run.
 
 1. Run **Task 1 Cell 1**, beginning with *from pathlib import Path*, before the third-party imports.
+
+    > [!NOTE]
+    > If you are prompted to select a Python interpreter, choose the lab's **Python 3.11.9** interpreter.
+
 1. Confirm *Dependency preflight passed.* If it fails, run the printed repair command in the VS Code terminal, **restart the notebook kernel**, and rerun Task 1 Cell 1.
 1. Run **Task 1 Cell 2**, beginning *import os*, to load the application imports.
 1. Run **Task 1 Cell 3**, beginning *env_path = requirements_path.with_name(".env")*.

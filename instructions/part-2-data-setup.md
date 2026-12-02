@@ -4,7 +4,7 @@ In this exercise, you will load court cases into HorizonDB and prepare keyword, 
 
 ## Before you begin
 
-1. Ensure you have completed [Part 0](0-sign-in.md) and [Part 1](1-connect.md). Use the provisioned lab VM, HorizonDB instance, and Microsoft Foundry deployments.
+1. Ensure you have completed the previous parts of the lab. Use the provisioned lab VM, HorizonDB instance, and Microsoft Foundry deployments.
 1. In VS Code, open the lab repository. On the lab VM, the folder is **C:\Users\LabUsers\source\repos\frontiertour-ILL392**.
 1. Keep this guide open beside the notebook. Each code cell has a visible label such as **Task 1 Cell 1**. Cell numbering starts at 1 within each task.
 
@@ -15,7 +15,7 @@ In this exercise, you will load court cases into HorizonDB and prepare keyword, 
 
 You will select the lab Python kernel and load the database and model settings. The goal is to confirm that the notebook is using your provisioned environment before creating any data.
 
-1. In the VS Code **Explorer**, expand **code** and open **1-data-setup.ipynb**.
+1. In the VS Code **Explorer**, under **frontiertour-ILL392** expand **code** and open **1-data-setup.ipynb**.
 1. Select **Select Kernel** and choose the lab **Python 3.11.9** interpreter.
 
     ![Select the Python kernel](media/1.9-python-runtime.png)
