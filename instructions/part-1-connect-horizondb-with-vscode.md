@@ -8,6 +8,10 @@ In this exercise, you will connect to HorizonDB using the PostgreSQL extension f
 
     ![Starting the Lab](media/1.1-vscode.png)
 
+1. In the **Explorer** view, select the **Open Folder** button and open the folder containing the lab repository, `C:\Users\LabUsers\source\repos\frontiertour-ILL392`.
+
+1. Select **Open** to open the folder in VS Code.
+
 1. Select the **VS Code Extension for PostgreSQL** icon in the activity bar to open the extension.
 
     ![Introducing the PostgreSQL extension](media/1.3-postgres-extension.png)
@@ -27,13 +31,13 @@ In this exercise, you will connect to HorizonDB using the PostgreSQL extension f
 
 ## Task 3: Explore the PostgreSQL extension dashboard
 
-1. Now that you've created a connection, let's explore the VS Code Extension for PostgreSQL and your HorizonDB database. Right-click your **Ignite Lab HorizonDB** connection and select **Dashboard** from the context menu.
+1. Now that you've created a connection, let's explore the VS Code Extension for PostgreSQL and your HorizonDB database. Right-click your **Frontier Tour Lab HorizonDB** connection and select **Dashboard** from the context menu.
 
     ![HorizonDB Dashboard](media/1.5-horizondb-dashboard.png)
 
 1. When the dashboard loads, review the performance details, including **wait events, disk I/O, transactions, and storage**.
 
-1. Expand the **Databases** node under the **Ignite Lab HorizonDB** connection. Right-click the **postgres** database and select **New Query** from the context menu.
+1. Expand the **Databases** node under the **Frontier Tour Lab HorizonDB** connection. Right-click the **postgres** database and select **New Query** from the context menu.
 
     ![New Query](media/1.6-new-query.png)
 
