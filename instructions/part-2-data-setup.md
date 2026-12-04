@@ -5,7 +5,7 @@ In this exercise, you will load court cases into HorizonDB and prepare keyword, 
 ## Before you begin
 
 1. Ensure you have completed the previous parts of the lab. Use the provisioned lab VM, HorizonDB instance, and Microsoft Foundry deployments.
-1. In VS Code, open the lab repository. On the lab VM, the folder is **C:\Users\LabUsers\source\repos\frontiertour-ILL392**.
+1. In VS Code, ensure you have the lab repository open. On the lab VM, the folder is **C:\Users\LabUser\source\repos\frontiertour27-ILL392**.
 1. Keep this guide open beside the notebook. Each code cell has a visible label such as **Task 1 Cell 1**. Cell numbering starts at 1 within each task.
 
     > [!IMPORTANT]
@@ -15,8 +15,8 @@ In this exercise, you will load court cases into HorizonDB and prepare keyword, 
 
 You will select the lab Python kernel and load the database and model settings. The goal is to confirm that the notebook is using your provisioned environment before creating any data.
 
-1. In the VS Code **Explorer**, under **frontiertour-ILL392** expand **code** and open **1-data-setup.ipynb**.
-1. Select **Select Kernel** and choose the lab **Python 3.11.9** interpreter.
+1. In the VS Code **Explorer**, under **frontiertour27-ILL392** expand **code** and open **1-data-setup.ipynb**.
+1. Select **Select Kernel**, choose **Python Environment** and select the lab **Python 3.11.9** interpreter.
 
     ![Select the Python kernel](media/1.9-python-runtime.png)
 
@@ -105,10 +105,18 @@ You will index full opinions for exact-term retrieval and opinion chunks for sem
 
 You will inspect the objects you just created in the PostgreSQL extension. The goal is to connect the code-cell outputs to the actual tables, vectors, and citation relationships your agent will query.
 
-1. In the PostgreSQL extension, right-click the database and select **Visualize Schema**. Compare *public.cases* with *public.case_opinion_chunks*.
+1. In the PostgreSQL extension, right-click the database and select **Visualize Schema**.
+1. Deselect all the options except for **public** using the eye icon.
+1. Compare *public.cases* with *public.case_opinion_chunks*.
 1. Find the case ID in the source table and *doc_id* in the chunk table. Notice that one case can have several chunks.
-1. On the **Explorer** navigate to the **code** folder and open the **show_graph.sql** file in a PostgreSQL query window, run it, and select the graph visualization to explore citations.
+1. On the **Explorer** navigate to the **code** folder and open the **show_graph.sql** file in a PostgreSQL query window.
+1. Select the play button to execute the query. When prompted, choose **Frontier Tour Lab HorizonDB** as the connection.
+
+    ![HorizonDB connection](media/horizondb-connection.png)
+
 1. Select a case node and follow a **REF** edge to a cited case. Then proceed to the next part of the lab.
+
+    ![Graph Visualization](media/2.1-graph-visualization.png)
 
     > [!NOTE]
     > Tables, vector indexes, and the AGE graph share one HorizonDB database. Their case IDs let the application combine evidence across retrieval methods without a separate vector or graph store.
