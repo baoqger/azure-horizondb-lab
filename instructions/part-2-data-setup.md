@@ -16,7 +16,7 @@ In this exercise, you will load court cases into HorizonDB and prepare keyword, 
 You will select the lab Python kernel and load the database and model settings. The goal is to confirm that the notebook is using your provisioned environment before creating any data.
 
 1. In the VS Code **Explorer**, under **frontiertour27-ILL392** expand **code** and open **1-data-setup.ipynb**.
-1. Select **Select Kernel**, choose **Python Environment** and select the lab **Python 3.11.9** interpreter.
+1. Select **Select Kernel**, choose **Python Environments...** and select the lab **Python 3.11.9** interpreter.
 
     ![Select the Python kernel](media/1.9-python-runtime.png)
 
@@ -39,7 +39,7 @@ You will verify the required PostgreSQL extensions, register the chat and embedd
 1. Confirm both model aliases are registered and their verification rows show the assigned endpoint and deployments.
 1. Run **Task 2 Cell 3**, the text-generation test using *lab-chat*. Confirm it prints generated text without an error.
 1. Run **Task 2 Cell 4**, the single-row embedding test using *lab-embedding*. Inspect the returned vector and confirm the call succeeds.
-1. Compare the two outputs: the chat model returns readable text, while the embedding model returns numeric values used for similarity search.
+1. Compare the two outputs of Cell 3 and Cell 4: the chat model from cell 3 returns readable text, while the embedding model from cell 4 returns numeric values used for similarity search.
 
     > [!NOTE]
     > **azure_ai** makes registered AI models available inside SQL. The other extensions add vector storage, DiskANN similarity search, BM25 keyword search, and Apache AGE graph traversal to the same database.
@@ -65,6 +65,9 @@ You will split opinions into chunks, generate their embeddings inside HorizonDB,
 1. Confirm that all seven sink columns are printed: *doc_id*, *chunk_index*, *chunk_text*, *embedding*, *metadata*, *court_level*, and *decision_date*.
 1. Run **Task 4 Cell 2**, beginning with *POLL_SECONDS = 10*. Watch the chunk and embedding counts grow, and wait for *last_run_status* to become *completed* or *succeeded*.
 1. While the pipeline runs, open the **PostgreSQL** extension. Right-click the lab database, select **Pipelines & Workflows**, and open **AI Pipelines**.
+  
+    ![AI Pipelines](media/ai-pipelines.png)
+
 1. Select *case_opinion_embedding_pipeline*. Confirm the graph shows the case source, chunk step, embedding step, and chunk-table sink. Inspect any failed node before continuing.
 1. After Task 4 Cell 2 completes, run **Task 4 Cell 3**, beginning *def enrich_pipeline_output(cur):*. Wait for *Done. Pipeline completed and all chunks enriched.*
 1. Run **Task 4 Cell 4**, beginning *checks = []*. Confirm **every invariant passes**, including source coverage, nonempty text, 1536-dimension embeddings, valid case IDs, and matching court/date metadata.
@@ -107,12 +110,47 @@ You will inspect the objects you just created in the PostgreSQL extension. The g
 
 1. In the PostgreSQL extension, right-click the database and select **Visualize Schema**.
 1. Deselect all the options except for **public** using the eye icon.
-1. Compare *public.cases* with *public.case_opinion_chunks*.
-1. Find the case ID in the source table and *doc_id* in the chunk table. Notice that one case can have several chunks.
+
+    ![Visualize Schema](media/visualize-schema.png)
+
+1. Inspect the columns: *public.cases* stores full opinions; *public.case_opinion_chunks* stores opinion chunks, embeddings, and court/date metadata.
+1. Locate *cases.id* and *case_opinion_chunks.doc_id*. Task 4's enrichment maps each chunk's *doc_id* to its source case's *id*. The schema view shows column definitions, not ID values or the number of chunks per case. No relationship line appears because the chunk table has no declared foreign key.
+1. Under **Frontier Tour Lab HorizonDB** in the PostgreSQL extension right-click on the **postgres** option and select **New Query**. Paste the following SQL and select the play button to run it against **Frontier Tour Lab HorizonDB**. This query selects one case with multiple chunks and previews up to ten of its chunks.
+
+    ```sql
+    WITH sample_case AS (
+        SELECT doc_id, COUNT(*) AS total_chunks
+        FROM public.case_opinion_chunks
+        GROUP BY doc_id
+        HAVING COUNT(*) > 1
+        ORDER BY doc_id
+        LIMIT 1
+    )
+    SELECT
+        c.id AS case_id,
+        c.name AS case_name,
+        ch.doc_id,
+        ch.chunk_index,
+        s.total_chunks,
+        LEFT(ch.chunk_text, 120) AS chunk_preview
+    FROM sample_case AS s
+    JOIN public.cases AS c ON c.id = s.doc_id
+    JOIN public.case_opinion_chunks AS ch ON ch.doc_id = c.id
+    ORDER BY ch.chunk_index
+    LIMIT 10;
+    ```
+
+1. Confirm that *case_id* and *doc_id* match on every returned row. The repeated case ID and different *chunk_index* values demonstrate that several chunks belong to the same case. *total_chunks* shows its complete chunk count, while *chunk_preview* shows the first 120 characters of each displayed chunk.
+
+    > [!NOTE]
+    > If no rows return, check the Task 4 validation output for failed checks or missing case mappings. If every check passed, no case has multiple chunks; this query intentionally selects only cases with more than one chunk.
+
 1. On the **Explorer** navigate to the **code** folder and open the **show_graph.sql** file in a PostgreSQL query window.
 1. Select the play button to execute the query. When prompted, choose **Frontier Tour Lab HorizonDB** as the connection.
 
     ![HorizonDB connection](media/horizondb-connection.png)
+
+1. When prompted enter this VM password for the HorizonDB connection: `@lab.VirtualMachine(Win11-Pro-Base).Password`
 
 1. Select a case node and follow a **REF** edge to a cited case. Then proceed to the next part of the lab.
 

@@ -8,9 +8,11 @@ In this exercise, you will connect to HorizonDB using the PostgreSQL extension f
 
     ![Starting the Lab](media/1.1-vscode.png)
 
-1. In the **Explorer** view, select the **Open Folder** button and open the folder containing the lab repository, `C:\Users\LabUser\source\repos\frontiertour27-ILL392`.
+1. Select the **Explorer** view and select the **Open Folder** button.
 
-1. Select **Open** to open the folder in VS Code.
+    ![Open Folder](media/open-folder.png)
+
+1. In the dialog that appears, open the folder containing the lab repository by entering `C:\Users\LabUser\source\repos\frontiertour27-ILL392` then click **Select folder**. This will open the lab repository in VS Code.
 
 1. Select the **VS Code Extension for PostgreSQL** icon in the activity bar to open the extension.
 
