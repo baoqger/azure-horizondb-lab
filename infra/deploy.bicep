@@ -71,7 +71,7 @@ resource azureOpenAIEmbeddingDeployment 'Microsoft.CognitiveServices/accounts/de
   parent: azureOpenAIService
   sku: {
     name: 'GlobalStandard'
-    capacity: 1000
+    capacity: 250
   }
   properties: {
     model: {
@@ -92,7 +92,7 @@ resource azureOpenAIChatDeployment 'Microsoft.CognitiveServices/accounts/deploym
   ]
   sku: {
     name: 'GlobalStandard'
-    capacity: 1000
+    capacity: 250
   }
   properties: {
     model: {

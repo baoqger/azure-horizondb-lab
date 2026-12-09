@@ -52,7 +52,7 @@ Complete the following steps inside the root directory of the repository.
 1. Sign in to your Azure account:
 
     ```powershell
-    az auth login
+    az login
     ```
 
 1. Initialize an environment name

@@ -7,20 +7,20 @@ In this part, we will set up the necessary Azure resources required for our for 
 1. Sign in to the portal using your Azure credentials.
 
     > [!Hint]
-    > Use the same account you used when you logged in with `az auth login`.
+    > Use the same account you used when you logged in with `az login`.
 
 1. Click on the **Sign in** button to proceed with the login process.
 
 1. Once logged in to the Azure portal landing page, select **View all resources**.
 
-    ![View All Resources](/instructions/media/all-resources.jpg)
+    ![View All Resources](../media/all-resources.jpg)
 
 1. Observe the two Azure resources, we'll be using these during the course of this lab:
 
     - Azure OpenAI instance
     - Azure HorizonDB database instance
 
-    ![Resource Check](/instructions/media/azure-resources.png)
+    ![Resource Check](../media/azure-resources.png)
 
 ## Next Step
 
